@@ -1,0 +1,32 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local artifacts (download or build; do not commit)
+models/
+data/
+third_party/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+.cache/
+huggingface/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Keep measured results, ignore bulky scratch logs if any
+results/**/scratch/

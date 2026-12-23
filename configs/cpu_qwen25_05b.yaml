@@ -1,0 +1,74 @@
+run_name: cpu_qwen25_05b
+output_dir: results/cpu_qwen25_05b
+device: cpu
+seed: 0
+llama_cpp_dir: third_party/llama.cpp
+
+model:
+  hf_id: Qwen/Qwen2.5-0.5B-Instruct
+  local_dir: models/Qwen2.5-0.5B-Instruct
+  gguf_dir: models/gguf
+
+eval:
+  wikitext:
+    path: data/wikitext-2-raw/wiki.test.raw
+    # Reduced subset so the run finishes on a CPU-only host.
+    max_tokens: 2048
+    seq_len: 512
+  hellaswag:
+    path: data/hellaswag/hellaswag_val.jsonl
+    limit: 64
+  throughput:
+    prefill_tokens: 64
+    decode_tokens: 16
+    warmup: 1
+    repeats: 3
+
+methods:
+  - name: hf_fp32
+    backend: huggingface
+    dtype: float32
+  - name: hf_fp16
+    backend: huggingface
+    dtype: float16
+  - name: hf_bf16
+    backend: huggingface
+    dtype: bfloat16
+  - name: rtn_int8_g128
+    backend: rtn
+    dtype: float32
+    bits: 8
+    group_size: 128
+    symmetric: true
+  - name: rtn_int4_g128
+    backend: rtn
+    dtype: float32
+    bits: 4
+    group_size: 128
+    symmetric: true
+  - name: llamacpp_f16
+    backend: llamacpp
+    gguf: qwen2.5-0.5b-instruct-f16.gguf
+  - name: llamacpp_q8_0
+    backend: llamacpp
+    gguf: qwen2.5-0.5b-instruct-q8_0.gguf
+  - name: llamacpp_q4_k_m
+    backend: llamacpp
+    gguf: qwen2.5-0.5b-instruct-q4_k_m.gguf
+  - name: bnb_int8
+    backend: bitsandbytes
+    bits: 8
+    requires_gpu: true
+  - name: bnb_nf4
+    backend: bitsandbytes
+    bits: 4
+    requires_gpu: true
+    bnb_4bit_quant_type: nf4
+  - name: gptq_int4
+    backend: gptq
+    bits: 4
+    requires_gpu: true
+  - name: awq_int4
+    backend: awq
+    bits: 4
+    requires_gpu: true

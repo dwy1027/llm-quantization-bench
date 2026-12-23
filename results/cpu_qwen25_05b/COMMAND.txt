@@ -1,0 +1,1 @@
+python -m llm_quant_bench run --config configs/cpu_qwen25_05b.yaml --no-readme

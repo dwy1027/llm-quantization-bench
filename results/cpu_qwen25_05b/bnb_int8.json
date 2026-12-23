@@ -1,0 +1,6 @@
+{
+  "method": "bnb_int8",
+  "backend": "bitsandbytes",
+  "status": "not measured",
+  "reason": "CUDA GPU is not available on this host"
+}

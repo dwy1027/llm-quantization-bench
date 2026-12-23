@@ -1,0 +1,6 @@
+{
+  "method": "gptq_int4",
+  "backend": "gptq",
+  "status": "not measured",
+  "reason": "CUDA GPU is not available on this host"
+}
