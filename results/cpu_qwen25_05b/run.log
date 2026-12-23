@@ -1,0 +1,96 @@
+=== hf_fp32 (huggingface) ===
+{
+  "method": "hf_fp32",
+  "status": "measured",
+  "wikitext_ppl": 18.908899307250977,
+  "hellaswag_acc_norm": 0.421875,
+  "reason": null
+}
+=== hf_fp16 (huggingface) ===
+{
+  "method": "hf_fp16",
+  "status": "measured",
+  "wikitext_ppl": 18.90326499938965,
+  "hellaswag_acc_norm": 0.421875,
+  "reason": null
+}
+=== hf_bf16 (huggingface) ===
+{
+  "method": "hf_bf16",
+  "status": "measured",
+  "wikitext_ppl": 18.75587272644043,
+  "hellaswag_acc_norm": 0.421875,
+  "reason": null
+}
+=== rtn_int8_g128 (rtn) ===
+{
+  "method": "rtn_int8_g128",
+  "status": "measured",
+  "wikitext_ppl": 18.871360778808594,
+  "hellaswag_acc_norm": 0.421875,
+  "reason": null
+}
+=== rtn_int4_g128 (rtn) ===
+{
+  "method": "rtn_int4_g128",
+  "status": "measured",
+  "wikitext_ppl": 26.334692001342773,
+  "hellaswag_acc_norm": 0.40625,
+  "reason": null
+}
+=== llamacpp_f16 (llamacpp) ===
+{
+  "method": "llamacpp_f16",
+  "status": "measured",
+  "wikitext_ppl": 13.3013,
+  "hellaswag_acc_norm": 0.5,
+  "reason": null
+}
+=== llamacpp_q8_0 (llamacpp) ===
+{
+  "method": "llamacpp_q8_0",
+  "status": "measured",
+  "wikitext_ppl": 13.3129,
+  "hellaswag_acc_norm": 0.5,
+  "reason": null
+}
+=== llamacpp_q4_k_m (llamacpp) ===
+{
+  "method": "llamacpp_q4_k_m",
+  "status": "measured",
+  "wikitext_ppl": 13.5301,
+  "hellaswag_acc_norm": 0.484375,
+  "reason": null
+}
+=== bnb_int8 (bitsandbytes) ===
+{
+  "method": "bnb_int8",
+  "status": "not measured",
+  "wikitext_ppl": null,
+  "hellaswag_acc_norm": null,
+  "reason": "CUDA GPU is not available on this host"
+}
+=== bnb_nf4 (bitsandbytes) ===
+{
+  "method": "bnb_nf4",
+  "status": "not measured",
+  "wikitext_ppl": null,
+  "hellaswag_acc_norm": null,
+  "reason": "CUDA GPU is not available on this host"
+}
+=== gptq_int4 (gptq) ===
+{
+  "method": "gptq_int4",
+  "status": "not measured",
+  "wikitext_ppl": null,
+  "hellaswag_acc_norm": null,
+  "reason": "CUDA GPU is not available on this host"
+}
+=== awq_int4 (awq) ===
+{
+  "method": "awq_int4",
+  "status": "not measured",
+  "wikitext_ppl": null,
+  "hellaswag_acc_norm": null,
+  "reason": "CUDA GPU is not available on this host"
+}

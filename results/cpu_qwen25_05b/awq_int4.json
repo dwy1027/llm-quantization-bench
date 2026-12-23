@@ -1,0 +1,6 @@
+{
+  "method": "awq_int4",
+  "backend": "awq",
+  "status": "not measured",
+  "reason": "CUDA GPU is not available on this host"
+}
